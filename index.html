@@ -97,6 +97,35 @@
       padding: 12px;
       font-size: 1rem;
     }
+    .custom-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .custom-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+    .custom-header strong { font-size: 1.1rem; }
+    input[type="range"] {
+      width: 100%;
+      padding: 0;
+      border: none;
+      background: transparent;
+      accent-color: var(--p1);
+      margin: 4px 0 12px;
+      cursor: pointer;
+    }
+    .custom-box button {
+      width: 100%;
+      padding: 12px;
+      background: var(--bg);
+    }
   </style>
 </head>
 <body>
@@ -123,6 +152,22 @@
       <button onclick="logWater(16)">+16 oz</button>
       <button onclick="logWater(24)">+24 oz</button>
       <button onclick="logWater(32)">+32 oz</button>
+    </div>
+    <div class="custom-box">
+      <div class="custom-header">
+        <span style="color: var(--muted);">Custom Amount</span>
+        <strong id="sliderVal">12 oz</strong>
+      </div>
+      <input
+        type="range"
+        id="customSlider"
+        min="1"
+        max="48"
+        step="1"
+        value="12"
+        oninput="updateSlider(this.value)"
+      />
+      <button id="customBtn" onclick="logCustom()">Add +12 oz</button>
     </div>
     <div class="row">
       <button onclick="undoLast()">Undo Last</button>
@@ -220,6 +265,16 @@
         body: JSON.stringify({ user_id: getUserId(), amount_oz: oz, logged_date: getLocalDate() })
       });
       fetchToday();
+    }
+
+    function updateSlider(val) {
+      document.getElementById("sliderVal").textContent = `${val} oz`;
+      document.getElementById("customBtn").textContent = `Add +${val} oz`;
+    }
+
+    function logCustom() {
+      const oz = Number(document.getElementById("customSlider").value);
+      logWater(oz);
     }
 
     async function undoLast() {
